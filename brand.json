@@ -1,0 +1,12 @@
+{
+  "source": "8 Careers, Episode 1 reel (43.2s, 9:16)",
+  "colors": { "highlightYellow": "#F9F900", "captionWhite": "#FFFAFB", "scriptCream": "#FBF9C2", "ctaLavender": "#D39CEA", "setWalnut": "#503030", "concreteCharcoal": "#303030" },
+  "fonts": {
+    "leadIn":  { "family": "Inter Tight", "weight": 700, "letterSpacingEm": -0.045, "sizePxAt1080x1920": 48, "color": "captionWhite" },
+    "keyword": { "family": "Inter Tight", "weight": 800, "letterSpacingEm": -0.055, "sizePxAt1080x1920": 120, "color": "highlightYellow" },
+    "script":  { "family": "Great Vibes", "weight": 400, "sizePxAt1080x1920": 90, "color": "scriptCream" }
+  },
+  "captions": { "zoneTopPct": [12, 30], "wordsPerCaption": [1, 6], "secondsPerCaption": [1, 2.5], "yellowWordsPerCaption": 1, "box": false, "shadow": "soft, low opacity" },
+  "pacing": { "shots": 33, "medianShotSec": 1.07, "meanShotSec": 1.31, "longestHoldSec": 4.87, "cutStyle": "punch-in/out on one continuous take" },
+  "audio": { "integratedLUFS": -14.2, "wordsPerMinute": 183, "maxSilenceSec": 0.4 }
+}
