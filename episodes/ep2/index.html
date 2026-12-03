@@ -8,38 +8,49 @@
       @font-face { font-family: "Inter Tight"; font-weight: 500; src: url(fonts/inter-tight-latin-500-normal.woff2) format("woff2"); }
       @font-face { font-family: "Inter Tight"; font-weight: 700; src: url(fonts/inter-tight-latin-700-normal.woff2) format("woff2"); }
       @font-face { font-family: "Inter Tight"; font-weight: 800; src: url(fonts/inter-tight-latin-800-normal.woff2) format("woff2"); }
-      @font-face { font-family: "Noto Color Emoji"; src: url(fonts/NotoColorEmoji.ttf) format("truetype"); }
       @font-face { font-family: "Great Vibes"; font-weight: 400; src: url(fonts/great-vibes-latin-400-normal.woff2) format("woff2"); }
       :root {
         --yellow: #F9F900; --white: #FFFAFB; --cream: #FBF9C2; --lavender: #D39CEA;
-        --sans: "Inter Tight", "Noto Color Emoji", sans-serif;
-        --script: "Great Vibes", "Noto Color Emoji", cursive;
+        --sans: "Inter Tight", sans-serif;
+        --script: "Great Vibes", cursive;
       }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
       #frame { position: absolute; inset: 0; overflow: hidden; }
       #a-roll, #last { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 36%; }
       #overlay { position: absolute; inset: 0; pointer-events: none; }
-      .cap { position: absolute; left: 110px; right: 110px; text-align: center; visibility: hidden;
-             text-shadow: 0 4px 22px rgba(0,0,0,.45), 0 1px 3px rgba(0,0,0,.35); }
-      .cap .p { display: block; }
+      #vignette { position: absolute; inset: 0; opacity: 0; background: radial-gradient(ellipse at 50% 40%, rgba(0,0,0,0) 45%, rgba(170,0,0,.55) 100%); }
+      #spot { position: absolute; left: 140px; top: -40px; width: 800px; height: 1500px; opacity: 0;
+              background: linear-gradient(180deg, rgba(255,250,210,.55), rgba(255,250,210,0) 85%);
+              clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%); mix-blend-mode: screen; }
+      .cap { position: absolute; z-index: 2; left: 110px; right: 110px; text-align: center; visibility: hidden;
+             text-shadow: 0 4px 22px rgba(0,0,0,.5), 0 1px 3px rgba(0,0,0,.4); }
+      .cap .p { display: block; position: relative; width: fit-content; margin: 0 auto; }
+      .left .p { margin: 0; }
       .lead { font: 700 54px/1.02 var(--sans); letter-spacing: -0.045em; color: var(--white); }
       .key  { font: 800 128px/0.92 var(--sans); letter-spacing: -0.055em; color: var(--yellow); }
       .caps { font: 800 92px/0.95 var(--sans); letter-spacing: -0.045em; color: var(--yellow); text-transform: uppercase; }
       .script { font: 400 104px/1.05 var(--script); color: var(--cream); }
-      .aside { font: 500 40px/1.1 var(--sans); letter-spacing: -0.02em; color: var(--white); margin-top: 18px; }
-      .emoji { font-family: "Noto Color Emoji"; }
-      .row { font: 700 56px/1.12 var(--sans); letter-spacing: -0.045em; color: var(--white); text-align: left; }
+      .aside { font: 500 40px/1.1 var(--sans); letter-spacing: -0.02em; color: var(--white); margin-top: 18px !important; }
+      .row { font: 700 56px/1.12 var(--sans); letter-spacing: -0.045em; color: var(--white); }
       .row b { color: var(--yellow); font-weight: 800; }
       .left { text-align: left; left: 130px; right: 90px; }
       .stack .p { line-height: 0.98; }
+      .deco { position: absolute; overflow: visible; pointer-events: none; }
+      .deco.under { left: -4%; width: 108%; bottom: -26px; height: 34px; }
+      .deco.ring { left: -10%; top: -22%; width: 120%; height: 144%; }
+      .deco path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .st { position: absolute; visibility: hidden; transform-origin: 50% 50%;
+            filter: drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(0 10px 16px rgba(0,0,0,.45)); }
+      .st.bare { filter: drop-shadow(0 6px 12px rgba(0,0,0,.4)); }
+      .st svg { display: block; width: 100%; height: 100%; overflow: visible; }
+      /* series card */
       #card { position: absolute; inset: 0; visibility: hidden; }
       #card .dim { position: absolute; inset: 0; background: rgba(10,8,6,.55); backdrop-filter: blur(6px); }
       #card .eight { position: absolute; left: 120px; top: 360px; font: 800 380px/0.8 var(--sans); color: var(--yellow); letter-spacing: -0.06em; }
       #card .series { position: absolute; left: 430px; top: 378px; font: 800 104px/0.98 var(--sans); color: var(--cream); letter-spacing: -0.05em; }
       #card .ep { position: absolute; left: 0; right: 0; top: 1120px; text-align: center; font: 800 150px/0.9 var(--sans); color: var(--yellow); letter-spacing: -0.055em; }
       #card .sub { position: absolute; left: 80px; right: 80px; top: 1290px; text-align: center; font: 700 72px/1.02 var(--sans); color: var(--white); letter-spacing: -0.045em; }
-      #card .st { position: absolute; font-family: "Noto Color Emoji"; font-size: 150px; }
       .glow { font: 800 120px/0.95 var(--sans); letter-spacing: -0.05em; color: #F0EDEF;
               text-shadow: 0 0 34px var(--lavender), 0 0 10px var(--lavender), 0 0 2px var(--lavender); }
     </style>
@@ -51,90 +62,195 @@
         <img id="last" class="clip" src="lastframe.jpg" alt="" data-start="47" data-duration="1.6" data-track-index="1" />
       </div>
       <div id="overlay">
+        <div id="vignette"></div>
+        <div id="spot"></div>
         <div id="card">
           <div class="dim"></div>
           <div class="eight">8</div>
           <div class="series">Careers<br>Episodes</div>
-          <div class="st" style="left:70px;top:120px">🎭</div>
-          <div class="st" style="left:820px;top:170px">🎬</div>
-          <div class="st" style="left:110px;top:1540px">✈️</div>
-          <div class="st" style="left:800px;top:1560px">📚</div>
           <div class="ep">Episode 2</div>
           <div class="sub">Bombay, Fear &amp;<br>a 5-Year Plan</div>
         </div>
       </div>
     </div>
     <script>
-      // Caption plan. Times are seconds in the raw clip, from whisper word timings.
-      // part: [revealAt, className, html]
+      // ---------- sticker drawings (original vector art, viewBox 0 0 100 100) ----------
+      const Y = '#F9F900', CR = '#FBF9C2', RED = '#E8322B', INK = '#1d1a17', TEAL = '#1F8A84', WAL = '#7A4A32';
+      const SVG = (inner, vb = '0 0 100 100') => `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+      const DRAW = {
+        clapper: () => SVG(`<rect x="8" y="42" width="84" height="50" rx="4" fill="${INK}"/>
+          <g fill="#fff"><rect x="14" y="52" width="72" height="3"/><rect x="14" y="66" width="72" height="3"/><rect x="14" y="80" width="40" height="3"/></g>
+          <g class="arm"><rect x="8" y="26" width="84" height="14" rx="3" fill="${INK}"/>
+          <g fill="#fff"><polygon points="18,26 28,26 22,40 12,40"/><polygon points="38,26 48,26 42,40 32,40"/><polygon points="58,26 68,26 62,40 52,40"/><polygon points="78,26 88,26 82,40 72,40"/></g></g>`),
+        burst: (c = Y) => SVG(`<polygon fill="${c}" points="${Array.from({length: 32}, (_, i) => { const r = i % 2 ? 26 : 50, a = i * Math.PI / 16; return (50 + r * Math.cos(a)).toFixed(1) + ',' + (50 + r * Math.sin(a)).toFixed(1); }).join(' ')}"/>`),
+        sparkle: (c = Y) => SVG(`<path fill="${c}" d="M50 0 C54 36 64 46 100 50 C64 54 54 64 50 100 C46 64 36 54 0 50 C36 46 46 36 50 0Z"/>`),
+        mic: () => SVG(`<g class="waves" fill="none" stroke="${Y}" stroke-width="5" stroke-linecap="round"><path d="M70 20 Q80 32 70 44"/><path d="M78 12 Q94 32 78 52"/></g>
+          <rect x="44" y="56" width="12" height="34" rx="4" fill="#3a3a3a"/><circle cx="50" cy="36" r="24" fill="#c9c9c9"/>
+          <g stroke="#8a8a8a" stroke-width="2"><line x1="30" y1="30" x2="70" y2="30"/><line x1="28" y1="38" x2="72" y2="38"/><line x1="32" y1="46" x2="68" y2="46"/><line x1="50" y1="13" x2="50" y2="59"/><line x1="38" y1="16" x2="38" y2="56"/><line x1="62" y1="16" x2="62" y2="56"/></g>`),
+        calendar: () => SVG(`<rect x="8" y="14" width="84" height="80" rx="8" fill="#fff"/><rect x="8" y="14" width="84" height="24" rx="8" fill="${RED}"/><rect x="8" y="30" width="84" height="8" fill="${RED}"/>
+          <rect x="26" y="6" width="8" height="18" rx="4" fill="${INK}"/><rect x="66" y="6" width="8" height="18" rx="4" fill="${INK}"/>
+          <text x="50" y="31" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="13" fill="#fff">MONTHS</text>
+          <text class="num" x="50" y="84" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="46" fill="${INK}">1</text>`),
+        books: () => SVG(`<g><rect x="12" y="70" width="76" height="16" rx="3" fill="${WAL}"/><rect x="16" y="52" width="70" height="16" rx="3" fill="${TEAL}"/><rect x="10" y="34" width="74" height="16" rx="3" fill="${RED}"/>
+          <g font-family="Inter Tight" font-weight="800" font-size="10" fill="#fff"><text x="20" y="81">CA FINAL</text><text x="24" y="63">TAXATION</text><text x="18" y="45">AUDIT</text></g></g>`),
+        heart: (c = '#FF4D7D') => SVG(`<path fill="${c}" d="M50 88 C20 66 6 50 6 32 C6 18 17 8 30 8 C40 8 46 14 50 22 C54 14 60 8 70 8 C83 8 94 18 94 32 C94 50 80 66 50 88Z"/>`),
+        drop: () => SVG(`<path fill="#7FD4FF" d="M50 6 C62 30 80 46 80 66 C80 84 66 96 50 96 C34 96 20 84 20 66 C20 46 38 30 50 6Z"/><ellipse cx="40" cy="64" rx="6" ry="10" fill="#fff" opacity=".7"/>`),
+        dumbbell: () => SVG(`<rect x="22" y="44" width="56" height="12" rx="4" fill="#555"/><rect x="8" y="26" width="16" height="48" rx="5" fill="${INK}"/><rect x="76" y="26" width="16" height="48" rx="5" fill="${INK}"/><rect x="2" y="34" width="8" height="32" rx="3" fill="#333"/><rect x="90" y="34" width="8" height="32" rx="3" fill="#333"/>`),
+        battery: () => SVG(`<rect x="4" y="22" width="84" height="56" rx="10" fill="${INK}" stroke="#fff" stroke-width="5"/><rect x="88" y="38" width="8" height="24" rx="3" fill="#fff"/>
+          <rect class="lvl" x="12" y="30" width="68" height="40" rx="5" fill="#3BD16F"/>
+          <text class="pct" x="46" y="60" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="24" fill="#fff">100%</text>`, '0 0 100 100'),
+        bread: () => SVG(`<path fill="#D9964B" d="M10 52 C10 30 28 22 50 22 C72 22 90 30 90 52 L86 84 C86 88 82 90 78 90 L22 90 C18 90 14 88 14 84Z"/><path fill="#F2C27E" d="M20 54 C20 38 34 32 50 32 C66 32 80 38 80 54 L77 80 L23 80Z"/>
+          <g stroke="#B5702E" stroke-width="4" stroke-linecap="round"><line x1="36" y1="44" x2="30" y2="58"/><line x1="52" y1="42" x2="46" y2="58"/><line x1="68" y1="44" x2="62" y2="58"/></g>`),
+        coin: () => SVG(`<circle cx="50" cy="50" r="44" fill="#F5C518"/><circle cx="50" cy="50" r="34" fill="none" stroke="#C99A00" stroke-width="5"/><rect x="44" y="30" width="12" height="40" rx="3" fill="#C99A00"/>`),
+        qmark: () => SVG(`<text x="50" y="86" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="100" fill="${Y}">?</text>`),
+        gradcap: () => SVG(`<polygon fill="${INK}" points="50,18 96,38 50,58 4,38"/><path fill="${INK}" d="M24 48 L24 70 C24 78 76 78 76 70 L76 48 L50 60Z"/><path class="tassel" d="M50 38 L86 46 L86 72" fill="none" stroke="${Y}" stroke-width="4"/><circle cx="86" cy="74" r="5" fill="${Y}"/>`),
+        gauge: () => SVG(`<path d="M10 70 A40 40 0 0 1 90 70" fill="none" stroke="#3a3a3a" stroke-width="14" stroke-linecap="round"/>
+          <path class="arcfill" d="M10 70 A40 40 0 0 1 90 70" pathLength="1" fill="none" stroke="${Y}" stroke-width="14" stroke-linecap="round" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+          <g class="needle"><polygon points="47,70 53,70 50,30" fill="#fff"/></g><circle cx="50" cy="70" r="7" fill="#fff"/>
+          <text x="50" y="94" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="13" fill="#fff">OUT OF 800</text>`),
+        trophy: () => SVG(`<path fill="#F5C518" d="M28 10 L72 10 L70 40 C68 56 58 62 50 62 C42 62 32 56 30 40Z"/><path d="M28 18 C10 18 12 44 32 44 M72 18 C90 18 88 44 68 44" fill="none" stroke="#F5C518" stroke-width="6"/>
+          <rect x="44" y="60" width="12" height="16" fill="#C99A00"/><rect x="30" y="76" width="40" height="14" rx="3" fill="${INK}"/><text x="50" y="44" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="26" fill="#8a6a00">1</text>`),
+        swiss: () => SVG(`<rect x="6" y="6" width="88" height="88" rx="10" fill="#DA291C"/><rect x="40" y="22" width="20" height="56" fill="#fff"/><rect x="22" y="40" width="56" height="20" fill="#fff"/>`),
+        plane: () => SVG(`<path fill="#fff" d="M96 50 C96 46 90 44 84 44 L62 44 L40 12 L30 12 L42 44 L20 44 L12 34 L4 34 L10 50 L4 66 L12 66 L20 56 L42 56 L30 88 L40 88 L62 56 L84 56 C90 56 96 54 96 50Z"/>`),
+        stamp: () => SVG(`<g transform="rotate(-10 110 40)"><rect x="6" y="6" width="208" height="68" rx="10" fill="none" stroke="${RED}" stroke-width="8"/>
+          <text x="110" y="56" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="36" fill="${RED}" letter-spacing="-1">DROPOUT?</text></g>`, '0 0 220 80'),
+        bat: () => SVG(`<g transform="rotate(35 50 50)"><rect x="44" y="4" width="12" height="30" rx="4" fill="#3a2a1a"/><path fill="#E8C990" d="M38 32 L62 32 L60 94 C60 97 40 97 40 94Z"/><rect x="47" y="38" width="6" height="50" rx="3" fill="#d4b071"/></g>`),
+        ball: () => SVG(`<circle cx="50" cy="50" r="44" fill="#C8102E"/><path d="M20 22 C40 40 40 60 20 78 M80 22 C60 40 60 60 80 78" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="6 5"/>`),
+        arrow: () => SVG(`<path class="dr" pathLength="1" d="M10 90 C20 50 50 30 86 18" stroke="${Y}" stroke-width="7" stroke-dasharray="1 1" stroke-dashoffset="1" fill="none" stroke-linecap="round"/><path class="hd" d="M66 10 L88 16 L76 36" stroke="${Y}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`),
+        check: () => SVG(`<path class="dr" pathLength="1" d="M12 52 L40 80 L90 18" stroke="#3BD16F" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 1" stroke-dashoffset="1"/>`),
+      };
+      const UNDER = `<svg class="deco under" viewBox="0 0 300 30" preserveAspectRatio="none"><path pathLength="1" d="M4 18 C60 6 110 26 160 14 C210 4 250 24 296 10" stroke="${Y}" stroke-width="7" stroke-dasharray="1 1" stroke-dashoffset="1"/></svg>`;
+      const RING = `<svg class="deco ring" viewBox="0 0 300 120" preserveAspectRatio="none"><path pathLength="1" d="M160 8 C70 4 10 30 12 62 C14 98 110 114 190 108 C270 102 296 76 288 48 C280 18 210 6 130 12" stroke="${Y}" stroke-width="5" stroke-dasharray="1 1" stroke-dashoffset="1"/></svg>`;
+
+      // ---------- caption plan (times in seconds from whisper word timings) ----------
+      // part: [revealAt, classes, html, deco?]   pos: 'top' | 'bot'
       const CAPS = [
-        { t: [0.00, 1.42], top: 300, zoom: 1.0, parts: [[0.00,'lead','So, I finished CA'],[0.84,'key','with a rank']] },
-        { t: [1.42, 3.00], top: 300, zoom: 1.18, parts: [[1.42,'lead','and took the next'],[2.03,'key','logical'],[2.42,'lead','career move.']] },
-        { t: [3.00, 3.63], top: 330, zoom: 1.35, parts: [[3.00,'script big','Bollywood <span class="emoji">🎬</span>']] },
-        { t: [5.07, 6.60], top: 300, zoom: 1.0, parts: [[5.07,"lead","I'd always been"],[5.53,'key','a nautanki']] },
-        { t: [6.60, 8.20], top: 300, zoom: 1.2, parts: [[6.60,'lead','School concerts,'],[7.80,'key','sangeets <span class="emoji">🎤</span>']] },
-        { t: [8.20, 10.00], top: 300, zoom: 1.0, parts: [[8.20,'lead','But after'],[8.69,'key','3 months'],[9.37,'lead','in Bombay']] },
-        { t: [10.00, 14.40], top: 330, zoom: 1.0, cls: 'left', parts: [[10.00,'script','Bombay scorecard'],[10.40,'row','<b>+2</b> acting courses'],[12.11,'row','<b>−1</b> theatre group, turned down'],[13.48,'row','<b>0</b> auditions <span class="emoji">🫠</span>']] },
-        { t: [14.40, 15.82], top: 300, zoom: 1.2, parts: [[14.40,'lead','I had many'],[14.85,'key','logical reasons']] },
-        { t: [15.82, 17.50], top: 330, zoom: 1.0, parts: [[15.82,'lead','but honestly,'],[16.42,'caps','meri phat gayi <span class="emoji">😰</span>']] },
-        { t: [17.50, 18.40], top: 300, zoom: 1.0, parts: [[17.50,'lead','Everyone else looked'],[17.99,'key','fitter']] },
-        { t: [18.40, 19.30], top: 300, zoom: 1.25, parts: [[18.40,'lead','had more'],[18.77,'key','confidence']] },
-        { t: [19.30, 21.95], top: 280, zoom: 1.0, parts: [[19.30,'lead','after'],[19.81,'key','3 years'],[20.58,'script','of romancing CA books <span class="emoji">📚💘</span>']] },
-        { t: [21.95, 23.60], top: 300, zoom: 1.35, parts: [[21.95,'lead','I had'],[22.10,'caps big','zero'],[22.41,'lead','social skills']] },
-        { t: [23.60, 25.00], top: 330, zoom: 1.0, parts: [[23.60,'lead','I also blamed'],[24.16,'key mid','the patriarchy']] },
-        { t: [25.00, 28.00], top: 300, zoom: 1.0, parts: [[25.00,'lead','I had to be the'],[25.59,'key mid','breadwinner'],[26.19,'lead','someday'],[26.60,'aside','[you see, privilege]']] },
-        { t: [28.00, 31.90], top: 340, zoom: 1.0, cls: 'stack', parts: [[28.00,'lead','So'],[28.39,'lead','I did what'],[29.19,'lead','any'],[29.49,'key mid','confused'],[30.32,'key mid','topper'],[30.87,'lead','would do']] },
-        { t: [31.90, 38.00], top: 320, zoom: 1.0, cls: 'left', parts: [[31.90,'lead','I made a'],[32.21,'script','The 5-Year Plan'],[33.10,'row','<b>1</b>  Study abroad'],[33.81,'row','<b>2</b>  Travel'],[34.25,'row','<b>3</b>  Work for 2 years'],[35.20,'row','<b>4</b>  Recover the investment']] },
-        { t: [38.00, 39.40], top: 280, zoom: 1.35, parts: [[38.00,'lead','GMAT'],[38.00,'key huge count','760']] },
-        { t: [39.40, 41.40], top: 280, zoom: 1.0, parts: [[39.40,"lead","World's"],[39.78,'key huge','#1'],[40.27,'lead',"master's in management"]] },
-        { t: [41.40, 42.90], top: 300, zoom: 1.2, parts: [[41.40,'lead','Switzerland <span class="emoji">🇨🇭</span>'],[42.05,'key mid','full scholarship']] },
-        { t: [42.90, 44.50], top: 300, zoom: 1.0, parts: [[42.90,'lead','And of course, I almost'],[43.97,'caps','dropped out']] },
-        { t: [44.50, 46.20], top: 300, zoom: 1.25, parts: [[44.50,'lead','halfway to build a'],[45.31,'key mid','cricket startup <span class="emoji">🏏</span>']] },
-        { t: [46.20, 48.60], top: 330, zoom: 1.0, parts: [[46.20,'glow','Follow for'],[46.40,'glow','Episode 3']] },
+        { t: [0.00, 1.42], pos: 'top', zoom: 1.0, parts: [[0.00,'lead','So, I finished CA'],[0.84,'key','with a rank','under']],
+          st: [{ k: 'sparkle', at: 0.95, x: 840, y: 250, s: 90 }, { k: 'sparkle', at: 1.05, x: 150, y: 420, s: 60 }] },
+        { t: [1.42, 3.00], pos: 'bot', zoom: 1.18, parts: [[1.42,'lead','and took the next'],[2.03,'key','logical','ring'],[2.42,'lead','career move.']] },
+        { t: [3.00, 3.63], pos: 'top', zoom: 1.35, parts: [[3.00,'script big','Bollywood']],
+          st: [{ k: 'burst', at: 3.0, x: 330, y: 170, s: 420, bare: true, spin: true }, { k: 'clapper', at: 3.05, x: 800, y: 470, s: 190, clap: true }] },
+        { t: [5.07, 6.60], pos: 'bot', zoom: 1.0, spot: true, parts: [[5.07,"lead","I'd always been"],[5.53,'key','a nautanki']],
+          st: [{ k: 'sparkle', at: 5.6, x: 160, y: 1220, s: 80, c: CR }, { k: 'sparkle', at: 5.75, x: 860, y: 1180, s: 60, c: CR }] },
+        { t: [6.60, 8.20], pos: 'top', zoom: 1.2, parts: [[6.60,'lead','School concerts,'],[7.80,'key','sangeets']],
+          st: [{ k: 'mic', at: 6.7, x: 830, y: 230, s: 170, wave: true }] },
+        { t: [8.20, 10.00], pos: 'bot', zoom: 1.0, parts: [[8.20,'lead','But after'],[8.69,'key','3 months'],[9.37,'lead','in Bombay']],
+          st: [{ k: 'calendar', at: 8.3, x: 790, y: 1150, s: 190, flip: [8.69, 3] }, { k: 'plane', at: 9.4, x: 60, y: 1180, s: 120, fly: true, bare: true }] },
+        { t: [10.00, 14.40], pos: 'top', top: 330, zoom: 1.0, cls: 'left', parts: [[10.00,'script','Bombay scorecard'],[10.40,'row','<b>+2</b> acting courses'],[12.11,'row','<b>−1</b> theatre group, turned down'],[13.48,'row','<b>0</b> auditions','ring']] },
+        { t: [14.40, 15.82], pos: 'bot', zoom: 1.2, parts: [[14.40,'lead','I had many'],[14.85,'key','logical reasons','under']] },
+        { t: [15.82, 17.50], pos: 'top', zoom: 1.0, shake: 16.42, parts: [[15.82,'lead','but honestly,'],[16.42,'caps','meri phat gayi']],
+          st: [{ k: 'drop', at: 16.5, x: 820, y: 520, s: 70, fall: true, bare: true }, { k: 'drop', at: 16.65, x: 220, y: 560, s: 54, fall: true, bare: true }] },
+        { t: [17.50, 18.40], pos: 'bot', zoom: 1.0, parts: [[17.50,'lead','Everyone else looked'],[17.99,'key','fitter']],
+          st: [{ k: 'dumbbell', at: 18.0, x: 780, y: 1230, s: 170, lift: true }] },
+        { t: [18.40, 19.30], pos: 'top', zoom: 1.25, parts: [[18.40,'lead','had more'],[18.77,'key','confidence']],
+          st: [{ k: 'sparkle', at: 18.8, x: 70, y: 260, s: 80 }, { k: 'sparkle', at: 18.9, x: 940, y: 420, s: 64 }] },
+        { t: [19.30, 21.95], pos: 'bot', zoom: 1.0, parts: [[19.30,'lead','after'],[19.81,'key','3 years'],[20.58,'script','of romancing CA books']],
+          st: [{ k: 'books', at: 20.6, x: 90, y: 1050, s: 200 }, { k: 'heart', at: 20.8, x: 150, y: 980, s: 60, float: true, bare: true }, { k: 'heart', at: 21.1, x: 230, y: 1000, s: 44, float: true, bare: true }, { k: 'heart', at: 21.4, x: 120, y: 1010, s: 36, float: true, bare: true }] },
+        { t: [21.95, 23.60], pos: 'top', zoom: 1.35, parts: [[21.95,'lead','I had'],[22.10,'caps big','zero'],[22.41,'lead','social skills']],
+          st: [{ k: 'battery', at: 22.0, x: 790, y: 300, s: 190, drain: 22.1 }] },
+        { t: [23.60, 25.00], pos: 'bot', zoom: 1.0, parts: [[23.60,'lead','I also blamed'],[24.16,'key mid','the patriarchy','ring']] },
+        { t: [25.00, 28.00], pos: 'top', zoom: 1.0, parts: [[25.00,'lead','I had to be the'],[25.59,'key mid','breadwinner'],[26.19,'lead','someday'],[26.60,'aside','[you see, privilege]']],
+          st: [{ k: 'bread', at: 25.65, x: 80, y: 560, s: 170 }, { k: 'coin', at: 26.2, x: 840, y: 600, s: 80, drop: true }, { k: 'coin', at: 26.45, x: 920, y: 640, s: 64, drop: true }] },
+        { t: [28.00, 31.90], pos: 'bot', zoom: 1.0, cls: 'stack', parts: [[28.00,'lead','So'],[28.39,'lead','I did what'],[29.19,'lead','any'],[29.49,'key mid','confused'],[30.32,'key mid','topper'],[30.87,'lead','would do']],
+          st: [{ k: 'qmark', at: 29.55, x: 140, y: 1060, s: 110, bare: true, wobble: true }, { k: 'qmark', at: 29.75, x: 830, y: 980, s: 80, bare: true, wobble: true }, { k: 'gradcap', at: 30.35, x: 780, y: 1240, s: 170, tilt: true }] },
+        { t: [31.90, 38.00], pos: 'top', top: 320, zoom: 1.0, cls: 'left', parts: [[31.90,'lead','I made a'],[32.21,'script','The 5-Year Plan'],[33.10,'row','<b>1</b>  Study abroad'],[33.81,'row','<b>2</b>  Travel'],[34.25,'row','<b>3</b>  Work for 2 years'],[35.20,'row','<b>4</b>  Recover the investment']],
+          st: [{ k: 'check', at: 33.3, x: 50, y: 528, s: 64, bare: true, draw: true }, { k: 'check', at: 34.0, x: 50, y: 590, s: 64, bare: true, draw: true }, { k: 'check', at: 34.45, x: 50, y: 652, s: 64, bare: true, draw: true }, { k: 'check', at: 35.4, x: 50, y: 714, s: 64, bare: true, draw: true }, { k: 'plane', at: 33.85, x: 760, y: 560, s: 110, fly: true, bare: true }] },
+        { t: [38.00, 39.40], pos: 'bot', zoom: 1.35, parts: [[38.00,'lead','GMAT'],[38.00,'key huge count','760']],
+          st: [{ k: 'gauge', at: 38.0, x: 780, y: 1200, s: 210, needle: 38.0 }] },
+        { t: [39.40, 41.40], pos: 'top', zoom: 1.0, parts: [[39.40,"lead","World's"],[39.78,'key huge','#1'],[40.27,'lead',"master's in management"]],
+          st: [{ k: 'trophy', at: 39.8, x: 800, y: 260, s: 180, bounce: true }, { k: 'sparkle', at: 39.9, x: 120, y: 300, s: 70 }] },
+        { t: [41.40, 42.90], pos: 'bot', zoom: 1.2, parts: [[41.40,'lead','Switzerland'],[42.05,'key mid','full scholarship','under']],
+          st: [{ k: 'swiss', at: 41.45, x: 110, y: 1180, s: 150, wave: true }, { k: 'plane', at: 41.5, x: 820, y: 1120, s: 120, fly: true, bare: true }] },
+        { t: [42.90, 44.80], pos: 'top', zoom: 1.0, parts: [[42.90,'lead','And of course, I almost'],[43.97,'caps','dropped out']],
+          st: [{ k: 'stamp', at: 43.99, x: 600, y: 520, s: 380, h: 138, slam: true, bare: true }] },
+        { t: [44.80, 46.20], pos: 'bot', zoom: 1.25, parts: [[44.80,'lead','halfway to build a'],[45.31,'key mid','cricket startup']],
+          st: [{ k: 'bat', at: 45.35, x: 90, y: 1160, s: 190, swing: true }, { k: 'ball', at: 45.5, x: 300, y: 1260, s: 56, hit: true }] },
+        { t: [46.20, 48.60], pos: 'top', top: 330, zoom: 1.0, parts: [[46.20,'glow','Follow for'],[46.40,'glow','Episode 3']],
+          st: [{ k: 'arrow', at: 46.6, x: 740, y: 540, s: 170, bare: true, draw: true }, { k: 'sparkle', at: 46.5, x: 110, y: 300, s: 70, c: '#D39CEA' }, { k: 'sparkle', at: 46.7, x: 930, y: 280, s: 56, c: '#D39CEA' }] },
       ];
       const SIZES = { big: 'font-size:150px', huge: 'font-size:230px;line-height:.85', mid: 'font-size:96px' };
 
       const overlay = document.getElementById('overlay');
       const tl = gsap.timeline({ paused: true });
       const vid = ['#a-roll', '#last'];
+      const drawOn = (sel, at, d = 0.3) => tl.fromTo(sel, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d, ease: 'power2.out', immediateRender: false }, at);
+
+      function addSticker(s, end, dy = 0) {
+        const el = document.createElement('div');
+        el.className = 'st' + (s.bare ? ' bare' : '');
+        el.style.cssText = `left:${s.x}px;top:${s.y + dy}px;width:${s.s}px;height:${s.h || s.s}px;` + (s.z ? 'z-index:-1;' : '');
+        el.innerHTML = DRAW[s.k](s.c);
+        overlay.appendChild(el);
+        const at = s.at;
+        tl.set(el, { autoAlpha: 1 }, at);
+        tl.set(el, { autoAlpha: 0 }, end);
+        const rot = (s.x % 3 - 1) * 8;
+        if (s.slam) tl.fromTo(el, { scale: 2.4, rotation: 0, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.16, ease: 'power4.in' }, at)
+                      .to('#frame', { x: 10, duration: 0.04, yoyo: true, repeat: 3 }, at + 0.16);
+        else if (s.fly) tl.fromTo(el, { x: -260, y: 60, rotation: -12 }, { x: 260, y: -80, rotation: -6, duration: Math.min(1.4, end - at), ease: 'none', immediateRender: false }, at);
+        else if (s.draw) {}
+        else tl.fromTo(el, { autoAlpha: 0, scale: 0.2, rotation: rot - 25 }, { autoAlpha: 1, scale: 1, rotation: rot, duration: 0.22, ease: 'back.out(2.6)' }, at);
+        const q = (c) => el.querySelector(c);
+        const span = end - at;
+        if (s.spin) tl.to(el, { rotation: 40, duration: span, ease: 'none' }, at);
+        if (s.clap) tl.fromTo(q('.arm'), { rotation: -28, svgOrigin: '10 40' }, { rotation: 0, svgOrigin: '10 40', duration: 0.12, ease: 'power3.in' }, at + 0.25);
+        if (s.wave && q('.waves')) tl.fromTo(q('.waves'), { opacity: 0.2 }, { opacity: 1, duration: 0.2, repeat: Math.floor(span / 0.2), yoyo: true }, at);
+        if (s.wave && s.k === 'swiss') tl.fromTo(el.firstChild, { skewY: -6 }, { skewY: 6, duration: 0.25, repeat: Math.floor(span / 0.25), yoyo: true, ease: 'sine.inOut' }, at);
+        if (s.flip) { const n = q('.num'); [1, 2, 3].forEach((v, i) => tl.call(() => { n.textContent = v; }, null, s.flip[0] + i * 0.22)); tl.set(n, { textContent: 1 }, at);
+                      [0, 1, 2].forEach(i => tl.fromTo(n, { scaleY: 0.2, transformOrigin: '50% 70%' }, { scaleY: 1, duration: 0.12 }, s.flip[0] + i * 0.22)); }
+        if (s.fall) tl.to(el, { y: 160, duration: span - 0.1, ease: 'power2.in' }, at + 0.1);
+        if (s.lift) tl.to(el, { y: -40, duration: 0.25, repeat: Math.floor(span / 0.25), yoyo: true, ease: 'sine.inOut' }, at + 0.2);
+        if (s.float) tl.to(el, { y: -180, opacity: 0, duration: span, ease: 'sine.out' }, at + 0.1);
+        if (s.drain) { const o = { v: 100 }; const lvl = q('.lvl'), pct = q('.pct');
+          tl.fromTo(o, { v: 100 }, { v: 0, duration: 0.7, ease: 'power2.in', onUpdate: () => { lvl.setAttribute('width', (68 * o.v / 100).toFixed(1)); lvl.setAttribute('fill', o.v > 50 ? '#3BD16F' : o.v > 20 ? '#F5C518' : '#E8322B'); pct.textContent = Math.round(o.v) + '%'; } }, s.drain);
+          tl.fromTo(el, { opacity: 1 }, { opacity: 0.35, duration: 0.15, repeat: 5, yoyo: true }, s.drain + 0.75); }
+        if (s.drop) tl.fromTo(el, { y: -300 }, { y: 0, duration: 0.35, ease: 'bounce.out' }, at);
+        if (s.wobble) tl.to(el, { rotation: 14, duration: 0.2, repeat: Math.floor(span / 0.2), yoyo: true, ease: 'sine.inOut' }, at + 0.2);
+        if (s.tilt) tl.fromTo(q('.tassel'), { rotation: -15, svgOrigin: '86 46' }, { rotation: 15, svgOrigin: '86 46', duration: 0.3, repeat: Math.floor(span / 0.3), yoyo: true, ease: 'sine.inOut' }, at);
+        if (s.needle) { tl.fromTo(q('.needle'), { rotation: -90, svgOrigin: '50 70' }, { rotation: 81, svgOrigin: '50 70', duration: 0.55, ease: 'power2.out' }, s.needle);
+          tl.fromTo(q('.arcfill'), { strokeDashoffset: 1 }, { strokeDashoffset: 0.05, duration: 0.55, ease: 'power2.out' }, s.needle); }
+        if (s.bounce) tl.to(el, { y: -24, duration: 0.3, repeat: Math.floor(span / 0.3), yoyo: true, ease: 'sine.inOut' }, at + 0.22);
+        if (s.swing) tl.fromTo(el, { rotation: -50 }, { rotation: 30, duration: 0.2, ease: 'power3.in' }, at + 0.12);
+        if (s.hit) tl.fromTo(el, { x: 0, y: 0 }, { x: 560, y: -340, duration: 0.6, ease: 'power1.out' }, at + 0.15);
+        if (s.draw) { drawOn(el.querySelectorAll('.dr'), at, 0.3); if (q('.hd')) tl.fromTo(q('.hd'), { opacity: 0 }, { opacity: 1, duration: 0.05 }, at + 0.28); }
+      }
 
       CAPS.forEach((c, i) => {
         const el = document.createElement('div');
         el.className = 'cap ' + (c.cls || '');
         el.id = 'cap' + i;
-        el.style.top = c.top + 'px';
+        if (c.pos === 'bot') el.style.bottom = (c.bottom || 700) + 'px';
+        else el.style.top = (c.top || 300) + 'px';
         overlay.appendChild(el);
         tl.set(el, { autoAlpha: 1 }, c.t[0]);
         tl.set(el, { autoAlpha: 0 }, c.t[1]);
         tl.set(vid, { scale: c.zoom }, c.t[0]);
-        c.parts.forEach(([at, cls, html]) => {
+        c.parts.forEach(([at, cls, html, deco]) => {
           const p = document.createElement('span');
           const names = cls.split(' ');
           p.className = 'p ' + names.filter(n => !SIZES[n] && n !== 'count').join(' ');
           const extra = names.map(n => SIZES[n]).filter(Boolean).join(';');
           if (extra) p.style.cssText = extra;
-          p.innerHTML = html;
+          p.innerHTML = html + (deco === 'under' ? UNDER : deco === 'ring' ? RING : '');
           el.appendChild(p);
           const kind = names[0];
-          if (kind === 'key' || kind === 'caps' || kind === 'glow') {
-            tl.fromTo(p, { autoAlpha: 0, scale: 0.55 }, { autoAlpha: 1, scale: 1, duration: 0.22, ease: 'back.out(2.2)' }, at);
-          } else if (kind === 'script') {
-            tl.fromTo(p, { autoAlpha: 0, x: -24 }, { autoAlpha: 1, x: 0, duration: 0.32, ease: 'power2.out' }, at);
-          } else if (kind === 'row') {
-            tl.fromTo(p, { autoAlpha: 0, x: -40 }, { autoAlpha: 1, x: 0, duration: 0.2, ease: 'power3.out' }, at);
-          } else {
-            tl.fromTo(p, { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.16, ease: 'power3.out' }, at);
-          }
-          if (names.includes('count')) {
-            const o = { v: 600 };
-            tl.fromTo(o, { v: 600 }, { v: 760, duration: 0.55, ease: 'power2.out', onUpdate: () => { p.textContent = Math.round(o.v); } }, at);
-          }
+          if (kind === 'key' || kind === 'caps' || kind === 'glow') tl.fromTo(p, { autoAlpha: 0, scale: 0.55 }, { autoAlpha: 1, scale: 1, duration: 0.22, ease: 'back.out(2.2)' }, at);
+          else if (kind === 'script') tl.fromTo(p, { autoAlpha: 0, x: -24 }, { autoAlpha: 1, x: 0, duration: 0.32, ease: 'power2.out' }, at);
+          else if (kind === 'row') tl.fromTo(p, { autoAlpha: 0, x: -40 }, { autoAlpha: 1, x: 0, duration: 0.2, ease: 'power3.out' }, at);
+          else tl.fromTo(p, { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.16, ease: 'power3.out' }, at);
+          if (deco) drawOn(p.querySelector('.deco path'), at + 0.2, 0.35);
+          if (names.includes('count')) { const o = { v: 600 };
+            tl.fromTo(o, { v: 600 }, { v: 760, duration: 0.55, ease: 'power2.out', onUpdate: () => { p.firstChild.textContent = Math.round(o.v); } }, at); }
         });
+        (c.st || []).forEach(s => addSticker(s, c.t[1], c.pos === 'bot' ? -260 : 0));
+        if (c.spot) { tl.fromTo('#spot', { opacity: 0 }, { opacity: 1, duration: 0.25 }, c.t[0]); tl.to('#spot', { opacity: 0, duration: 0.15 }, c.t[1] - 0.15); }
+        if (c.shake) { tl.fromTo('#vignette', { opacity: 0 }, { opacity: 1, duration: 0.1 }, c.shake);
+          [14, -12, 10, -8, 6, -3, 0].forEach((x, k) => tl.to('#frame', { x, y: k % 2 ? 6 : -6, duration: 0.05, ease: 'none' }, c.shake + k * 0.05));
+          tl.set('#frame', { y: 0 }, c.shake + 0.36); tl.to('#vignette', { opacity: 0, duration: 0.3 }, c.t[1] - 0.3); }
       });
-      // side-angle cutaways and the montage stay at full frame
       [3.63, 15.73, 23.6, 36.2, 47].forEach(a => tl.set(vid, { scale: 1 }, a));
 
-      // series card over the outfit montage
+      // ---------- series card over the outfit montage ----------
       const card = document.getElementById('card');
       tl.set(card, { autoAlpha: 1 }, 3.63);
       tl.set(card, { autoAlpha: 0 }, 5.07);
@@ -143,9 +259,8 @@
       tl.fromTo('#card .series', { autoAlpha: 0, x: 40 }, { autoAlpha: 1, x: 0, duration: 0.2, ease: 'power3.out' }, 3.76);
       tl.fromTo('#card .ep', { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.22, ease: 'back.out(2)' }, 4.0);
       tl.fromTo('#card .sub', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.18, ease: 'power3.out' }, 4.15);
-      gsap.utils.toArray('#card .st').forEach((s, k) => {
-        tl.fromTo(s, { autoAlpha: 0, scale: 0.3, rotation: -20 }, { autoAlpha: 1, scale: 1, rotation: k % 2 ? 10 : -8, duration: 0.18, ease: 'back.out(3)' }, 3.7 + k * 0.3);
-      });
+      [{ k: 'clapper', at: 3.7, x: 70, y: 110, s: 170 }, { k: 'plane', at: 3.9, x: 780, y: 170, s: 170 }, { k: 'books', at: 4.2, x: 90, y: 1520, s: 200 }, { k: 'sparkle', at: 4.5, x: 820, y: 1560, s: 130 }]
+        .forEach(s => { s.end = 5.07; addSticker(s, 5.07); });
 
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
