@@ -36,6 +36,7 @@
       .row b { color: var(--yellow); font-weight: 800; }
       .left { text-align: left; left: 130px; right: 90px; }
       .stack .p { line-height: 0.98; }
+      .tick { display: inline-block; width: 46px; height: 46px; margin-right: 12px; vertical-align: -4px; overflow: visible; filter: drop-shadow(0 2px 6px rgba(0,0,0,.4)); }
       .deco { position: absolute; overflow: visible; pointer-events: none; }
       .deco.under { left: -4%; width: 108%; bottom: -26px; height: 34px; }
       .deco.ring { left: -10%; top: -22%; width: 120%; height: 144%; }
@@ -119,6 +120,7 @@
         arrow: () => SVG(`<path class="dr" pathLength="1" d="M10 90 C20 50 50 30 86 18" stroke="${Y}" stroke-width="7" stroke-dasharray="1 1" stroke-dashoffset="1" fill="none" stroke-linecap="round"/><path class="hd" d="M66 10 L88 16 L76 36" stroke="${Y}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`),
         check: () => SVG(`<path class="dr" pathLength="1" d="M12 52 L40 80 L90 18" stroke="#3BD16F" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 1" stroke-dashoffset="1"/>`),
       };
+      const TICK = `<svg class="tick" viewBox="0 0 100 100"><path pathLength="1" d="M12 52 L40 80 L90 18" stroke="#3BD16F" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 1" stroke-dashoffset="1"/></svg>`;
       const UNDER = `<svg class="deco under" viewBox="0 0 300 30" preserveAspectRatio="none"><path pathLength="1" d="M4 18 C60 6 110 26 160 14 C210 4 250 24 296 10" stroke="${Y}" stroke-width="7" stroke-dasharray="1 1" stroke-dashoffset="1"/></svg>`;
       const RING = `<svg class="deco ring" viewBox="0 0 300 120" preserveAspectRatio="none"><path pathLength="1" d="M160 8 C70 4 10 30 12 62 C14 98 110 114 190 108 C270 102 296 76 288 48 C280 18 210 6 130 12" stroke="${Y}" stroke-width="5" stroke-dasharray="1 1" stroke-dashoffset="1"/></svg>`;
 
@@ -127,43 +129,43 @@
       const CAPS = [
         { t: [0.00, 1.42], pos: 'top', zoom: 1.0, parts: [[0.00,'lead','So, I finished CA'],[0.84,'key','with a rank','under']],
           st: [{ k: 'sparkle', at: 0.95, x: 840, y: 250, s: 90 }, { k: 'sparkle', at: 1.05, x: 150, y: 420, s: 60 }] },
-        { t: [1.42, 3.00], pos: 'bot', zoom: 1.18, parts: [[1.42,'lead','and took the next'],[2.03,'key','logical','ring'],[2.42,'lead','career move.']] },
-        { t: [3.00, 3.63], pos: 'top', zoom: 1.35, parts: [[3.00,'script big','Bollywood']],
+        { t: [1.42, 3.00], pos: 'bot', zoom: 1.12, parts: [[1.42,'lead','and took the next'],[2.03,'key','logical','ring'],[2.42,'lead','career move.']] },
+        { t: [3.00, 3.63], pos: 'top', zoom: 1.22, parts: [[3.00,'script big','Bollywood']],
           st: [{ k: 'burst', at: 3.0, x: 330, y: 170, s: 420, bare: true, spin: true }, { k: 'clapper', at: 3.05, x: 800, y: 470, s: 190, clap: true }] },
         { t: [5.07, 6.60], pos: 'bot', zoom: 1.0, spot: true, parts: [[5.07,"lead","I'd always been"],[5.53,'key','a nautanki']],
           st: [{ k: 'sparkle', at: 5.6, x: 160, y: 1220, s: 80, c: CR }, { k: 'sparkle', at: 5.75, x: 860, y: 1180, s: 60, c: CR }] },
-        { t: [6.60, 8.20], pos: 'top', zoom: 1.2, parts: [[6.60,'lead','School concerts,'],[7.80,'key','sangeets']],
+        { t: [6.60, 8.20], pos: 'top', zoom: 1.15, parts: [[6.60,'lead','School concerts,'],[7.80,'key','sangeets']],
           st: [{ k: 'mic', at: 6.7, x: 830, y: 230, s: 170, wave: true }] },
         { t: [8.20, 10.00], pos: 'bot', zoom: 1.0, parts: [[8.20,'lead','But after'],[8.69,'key','3 months'],[9.37,'lead','in Bombay']],
           st: [{ k: 'calendar', at: 8.3, x: 790, y: 1150, s: 190, flip: [8.69, 3] }, { k: 'plane', at: 9.4, x: 60, y: 1180, s: 120, fly: true, bare: true }] },
         { t: [10.00, 14.40], pos: 'top', top: 330, zoom: 1.0, cls: 'left', parts: [[10.00,'script','Bombay scorecard'],[10.40,'row','<b>+2</b> acting courses'],[12.11,'row','<b>−1</b> theatre group, turned down'],[13.48,'row','<b>0</b> auditions','ring']] },
-        { t: [14.40, 15.82], pos: 'bot', zoom: 1.2, parts: [[14.40,'lead','I had many'],[14.85,'key','logical reasons','under']] },
+        { t: [14.40, 15.82], pos: 'bot', zoom: 1.15, parts: [[14.40,'lead','I had many'],[14.85,'key','logical reasons','under']] },
         { t: [15.82, 17.50], pos: 'top', zoom: 1.0, shake: 16.42, parts: [[15.82,'lead','but honestly,'],[16.42,'caps','meri phat gayi']],
           st: [{ k: 'drop', at: 16.5, x: 820, y: 520, s: 70, fall: true, bare: true }, { k: 'drop', at: 16.65, x: 220, y: 560, s: 54, fall: true, bare: true }] },
         { t: [17.50, 18.40], pos: 'bot', zoom: 1.0, parts: [[17.50,'lead','Everyone else looked'],[17.99,'key','fitter']],
           st: [{ k: 'dumbbell', at: 18.0, x: 780, y: 1230, s: 170, lift: true }] },
-        { t: [18.40, 19.30], pos: 'top', zoom: 1.25, parts: [[18.40,'lead','had more'],[18.77,'key','confidence']],
+        { t: [18.40, 19.30], pos: 'top', zoom: 1.18, parts: [[18.40,'lead','had more'],[18.77,'key','confidence']],
           st: [{ k: 'sparkle', at: 18.8, x: 70, y: 260, s: 80 }, { k: 'sparkle', at: 18.9, x: 940, y: 420, s: 64 }] },
-        { t: [19.30, 21.95], pos: 'bot', zoom: 1.0, parts: [[19.30,'lead','after'],[19.81,'key','3 years'],[20.58,'script','of romancing CA books']],
-          st: [{ k: 'books', at: 20.6, x: 90, y: 1050, s: 200 }, { k: 'heart', at: 20.8, x: 150, y: 980, s: 60, float: true, bare: true }, { k: 'heart', at: 21.1, x: 230, y: 1000, s: 44, float: true, bare: true }, { k: 'heart', at: 21.4, x: 120, y: 1010, s: 36, float: true, bare: true }] },
-        { t: [21.95, 23.60], pos: 'top', zoom: 1.35, parts: [[21.95,'lead','I had'],[22.10,'caps big','zero'],[22.41,'lead','social skills']],
+        { t: [19.30, 21.95], pos: 'bot', bottom: 470, zoom: 1.0, parts: [[19.30,'lead','after'],[19.81,'key','3 years'],[20.58,'script','of romancing CA books']],
+          st: [{ k: 'books', at: 20.6, x: 70, y: 1170, s: 190 }, { k: 'heart', at: 20.8, x: 130, y: 1110, s: 60, float: true, bare: true }, { k: 'heart', at: 21.1, x: 210, y: 1130, s: 44, float: true, bare: true }, { k: 'heart', at: 21.4, x: 100, y: 1140, s: 36, float: true, bare: true }] },
+        { t: [21.95, 23.60], pos: 'top', zoom: 1.22, parts: [[21.95,'lead','I had'],[22.10,'caps big','zero'],[22.41,'lead','social skills']],
           st: [{ k: 'battery', at: 22.0, x: 790, y: 300, s: 190, drain: 22.1 }] },
         { t: [23.60, 25.00], pos: 'bot', zoom: 1.0, parts: [[23.60,'lead','I also blamed'],[24.16,'key mid','the patriarchy','ring']] },
         { t: [25.00, 28.00], pos: 'top', zoom: 1.0, parts: [[25.00,'lead','I had to be the'],[25.59,'key mid','breadwinner'],[26.19,'lead','someday'],[26.60,'aside','[you see, privilege]']],
           st: [{ k: 'bread', at: 25.65, x: 80, y: 560, s: 170 }, { k: 'coin', at: 26.2, x: 840, y: 600, s: 80, drop: true }, { k: 'coin', at: 26.45, x: 920, y: 640, s: 64, drop: true }] },
-        { t: [28.00, 31.90], pos: 'bot', zoom: 1.0, cls: 'stack', parts: [[28.00,'lead','So'],[28.39,'lead','I did what'],[29.19,'lead','any'],[29.49,'key mid','confused'],[30.32,'key mid','topper'],[30.87,'lead','would do']],
-          st: [{ k: 'qmark', at: 29.55, x: 140, y: 1060, s: 110, bare: true, wobble: true }, { k: 'qmark', at: 29.75, x: 830, y: 980, s: 80, bare: true, wobble: true }, { k: 'gradcap', at: 30.35, x: 780, y: 1240, s: 170, tilt: true }] },
-        { t: [31.90, 38.00], pos: 'top', top: 320, zoom: 1.0, cls: 'left', parts: [[31.90,'lead','I made a'],[32.21,'script','The 5-Year Plan'],[33.10,'row','<b>1</b>  Study abroad'],[33.81,'row','<b>2</b>  Travel'],[34.25,'row','<b>3</b>  Work for 2 years'],[35.20,'row','<b>4</b>  Recover the investment']],
-          st: [{ k: 'check', at: 33.3, x: 50, y: 528, s: 64, bare: true, draw: true }, { k: 'check', at: 34.0, x: 50, y: 590, s: 64, bare: true, draw: true }, { k: 'check', at: 34.45, x: 50, y: 652, s: 64, bare: true, draw: true }, { k: 'check', at: 35.4, x: 50, y: 714, s: 64, bare: true, draw: true }, { k: 'plane', at: 33.85, x: 760, y: 560, s: 110, fly: true, bare: true }] },
-        { t: [38.00, 39.40], pos: 'bot', zoom: 1.35, parts: [[38.00,'lead','GMAT'],[38.00,'key huge count','760']],
+        { t: [28.00, 31.90], pos: 'top', zoom: 1.0, parts: [[28.00,'lead words','So,|I did|what|any',null,[28.00,28.39,28.79,29.19]],[29.49,'key mid words','confused|topper',null,[29.49,30.32]],[30.87,'lead','would do']],
+          st: [{ k: 'qmark', at: 29.55, x: 70, y: 250, s: 110, bare: true, wobble: true }, { k: 'qmark', at: 29.75, x: 930, y: 230, s: 80, bare: true, wobble: true }, { k: 'gradcap', at: 30.35, x: 850, y: 470, s: 150, tilt: true }] },
+        { t: [31.90, 38.00], pos: 'bot', bottom: 470, zoom: 1.0, cls: 'left', parts: [[31.90,'lead','I made a'],[32.21,'script','The 5-Year Plan'],[33.10,'row','<b>1</b>  Study abroad','tick'],[33.81,'row','<b>2</b>  Travel','tick'],[34.25,'row','<b>3</b>  Work for 2 years','tick'],[35.20,'row','<b>4</b>  Recover the investment','tick']],
+          st: [{ k: 'plane', at: 33.85, x: 700, y: 640, s: 110, fly: true, bare: true }] },
+        { t: [38.00, 39.40], pos: 'bot', zoom: 1.22, parts: [[38.00,'lead','GMAT'],[38.00,'key huge count','760']],
           st: [{ k: 'gauge', at: 38.0, x: 780, y: 1200, s: 210, needle: 38.0 }] },
         { t: [39.40, 41.40], pos: 'top', zoom: 1.0, parts: [[39.40,"lead","World's"],[39.78,'key huge','#1'],[40.27,'lead',"master's in management"]],
           st: [{ k: 'trophy', at: 39.8, x: 800, y: 260, s: 180, bounce: true }, { k: 'sparkle', at: 39.9, x: 120, y: 300, s: 70 }] },
-        { t: [41.40, 42.90], pos: 'bot', zoom: 1.2, parts: [[41.40,'lead','Switzerland'],[42.05,'key mid','full scholarship','under']],
+        { t: [41.40, 42.90], pos: 'bot', zoom: 1.15, parts: [[41.40,'lead','Switzerland'],[42.05,'key mid','full scholarship','under']],
           st: [{ k: 'swiss', at: 41.45, x: 110, y: 1180, s: 150, wave: true }, { k: 'plane', at: 41.5, x: 820, y: 1120, s: 120, fly: true, bare: true }] },
         { t: [42.90, 44.80], pos: 'top', zoom: 1.0, parts: [[42.90,'lead','And of course, I almost'],[43.97,'caps','dropped out']],
           st: [{ k: 'stamp', at: 43.99, x: 600, y: 520, s: 380, h: 138, slam: true, bare: true }] },
-        { t: [44.80, 46.20], pos: 'bot', zoom: 1.25, parts: [[44.80,'lead','halfway to build a'],[45.31,'key mid','cricket startup']],
+        { t: [44.80, 46.20], pos: 'bot', zoom: 1.18, parts: [[44.80,'lead','halfway to build a'],[45.31,'key mid','cricket startup']],
           st: [{ k: 'bat', at: 45.35, x: 90, y: 1160, s: 190, swing: true }, { k: 'ball', at: 45.5, x: 300, y: 1260, s: 56, hit: true }] },
         { t: [46.20, 48.60], pos: 'top', top: 330, zoom: 1.0, parts: [[46.20,'glow','Follow for'],[46.40,'glow','Episode 3']],
           st: [{ k: 'arrow', at: 46.6, x: 740, y: 540, s: 170, bare: true, draw: true }, { k: 'sparkle', at: 46.5, x: 110, y: 300, s: 70, c: '#D39CEA' }, { k: 'sparkle', at: 46.7, x: 930, y: 280, s: 56, c: '#D39CEA' }] },
@@ -187,7 +189,8 @@
         const rot = (s.x % 3 - 1) * 8;
         if (s.slam) tl.fromTo(el, { scale: 2.4, rotation: 0, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.16, ease: 'power4.in' }, at)
                       .to('#frame', { x: 10, duration: 0.04, yoyo: true, repeat: 3 }, at + 0.16);
-        else if (s.fly) tl.fromTo(el, { x: -260, y: 60, rotation: -12 }, { x: 260, y: -80, rotation: -6, duration: Math.min(1.4, end - at), ease: 'none', immediateRender: false }, at);
+        else if (s.fly) tl.fromTo(el, { x: -260, y: 60, rotation: -12 }, { x: 260, y: -80, rotation: -6, duration: Math.min(1.4, end - at), ease: 'none', immediateRender: false }, at)
+        if (s.fly) tl.set(el, { autoAlpha: 0 }, at + Math.min(1.4, end - at));
         else if (s.draw) {}
         else tl.fromTo(el, { autoAlpha: 0, scale: 0.2, rotation: rot - 25 }, { autoAlpha: 1, scale: 1, rotation: rot, duration: 0.22, ease: 'back.out(2.6)' }, at);
         const q = (c) => el.querySelector(c);
@@ -225,20 +228,23 @@
         tl.set(el, { autoAlpha: 1 }, c.t[0]);
         tl.set(el, { autoAlpha: 0 }, c.t[1]);
         tl.set(vid, { scale: c.zoom }, c.t[0]);
-        c.parts.forEach(([at, cls, html, deco]) => {
+        c.parts.forEach(([at, cls, html, deco, wt]) => {
           const p = document.createElement('span');
           const names = cls.split(' ');
           p.className = 'p ' + names.filter(n => !SIZES[n] && n !== 'count').join(' ');
           const extra = names.map(n => SIZES[n]).filter(Boolean).join(';');
           if (extra) p.style.cssText = extra;
-          p.innerHTML = html + (deco === 'under' ? UNDER : deco === 'ring' ? RING : '');
+          if (names.includes('words')) { p.innerHTML = html.split('|').map(w => `<span class="w" style="display:inline-block">${w}</span>`).join(' '); }
+          else p.innerHTML = (deco === 'tick' ? TICK : '') + html + (deco === 'under' ? UNDER : deco === 'ring' ? RING : '');
           el.appendChild(p);
           const kind = names[0];
-          if (kind === 'key' || kind === 'caps' || kind === 'glow') tl.fromTo(p, { autoAlpha: 0, scale: 0.55 }, { autoAlpha: 1, scale: 1, duration: 0.22, ease: 'back.out(2.2)' }, at);
+          if (names.includes('words')) { tl.set(p, { autoAlpha: 1 }, at); p.querySelectorAll('.w').forEach((w, k) => tl.fromTo(w, { autoAlpha: 0, scale: kind === 'key' ? 0.55 : 1, y: kind === 'key' ? 0 : 22 }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.2, ease: kind === 'key' ? 'back.out(2.2)' : 'power3.out' }, wt[k])); }
+          else if (kind === 'key' || kind === 'caps' || kind === 'glow') tl.fromTo(p, { autoAlpha: 0, scale: 0.55 }, { autoAlpha: 1, scale: 1, duration: 0.22, ease: 'back.out(2.2)' }, at);
           else if (kind === 'script') tl.fromTo(p, { autoAlpha: 0, x: -24 }, { autoAlpha: 1, x: 0, duration: 0.32, ease: 'power2.out' }, at);
           else if (kind === 'row') tl.fromTo(p, { autoAlpha: 0, x: -40 }, { autoAlpha: 1, x: 0, duration: 0.2, ease: 'power3.out' }, at);
           else tl.fromTo(p, { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.16, ease: 'power3.out' }, at);
-          if (deco) drawOn(p.querySelector('.deco path'), at + 0.2, 0.35);
+          if (deco === 'tick') drawOn(p.querySelector('.tick path'), at + 0.15, 0.25);
+          else if (deco) drawOn(p.querySelector('.deco path'), at + 0.2, 0.35);
           if (names.includes('count')) { const o = { v: 600 };
             tl.fromTo(o, { v: 600 }, { v: 760, duration: 0.55, ease: 'power2.out', onUpdate: () => { p.firstChild.textContent = Math.round(o.v); } }, at); }
         });
