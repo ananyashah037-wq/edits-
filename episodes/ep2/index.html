@@ -51,11 +51,12 @@
       /* series card */
       #card { position: absolute; inset: 0; visibility: hidden; }
       #card .dim { position: absolute; inset: 0; background: rgba(10,8,6,.55); backdrop-filter: blur(6px); }
-      #card .row8 { position: absolute; left: 0; right: 0; top: 250px; display: flex; justify-content: center; align-items: last baseline; gap: 22px; z-index: 2; }
+      #card .row8 { position: absolute; left: 0; right: 0; top: 220px; display: flex; justify-content: center; align-items: last baseline; gap: 22px; z-index: 2; }
       #card .eight { font: 800 360px/0.8 var(--sans); color: var(--yellow); letter-spacing: -0.06em; display: inline-block; }
       #card .series { font: 800 156px/0.95 var(--sans); color: var(--cream); letter-spacing: -0.05em; display: inline-block; }
-      #card .ep { position: absolute; left: 0; right: 0; top: 790px; text-align: center; font: 800 210px/0.9 var(--sans); color: var(--yellow); letter-spacing: -0.055em; z-index: 2; }
-      #card .sub { position: absolute; left: 60px; right: 60px; top: 1000px; text-align: center; font: 800 104px/0.98 var(--sans); color: var(--white); letter-spacing: -0.05em; z-index: 2; }
+      #card .ep { position: absolute; left: 0; right: 0; top: 690px; text-align: center; font: 800 210px/0.9 var(--sans); color: var(--yellow); letter-spacing: -0.055em; z-index: 2; }
+      #card .sub span { display: block; }
+      #card .sub { position: absolute; left: 60px; right: 60px; top: 915px; text-align: center; font: 800 118px/0.98 var(--sans); color: var(--white); letter-spacing: -0.05em; z-index: 2; }
       .glow { font: 800 132px/0.95 var(--sans); letter-spacing: -0.05em; color: #F0EDEF;
               text-shadow: 0 0 34px var(--lavender), 0 0 10px var(--lavender), 0 0 2px var(--lavender); }
     </style>
@@ -73,7 +74,7 @@
           <div class="dim"></div>
           <div class="row8"><span class="eight">8</span><span class="series">Careers<br>Episodes</span></div>
           <div class="ep">Episode 2</div>
-          <div class="sub">Bollywood, Bombay<br>&amp; Backup Plans</div>
+          <div class="sub"><span>Bollywood,</span><span>Bombay</span><span>&amp; Backup Plans</span></div>
         </div>
       </div>
     </div>
@@ -276,19 +277,18 @@
       tl.fromTo('#card .eight', { autoAlpha: 0, scale: 0.5 }, { autoAlpha: 1, scale: 1, duration: 0.25, ease: 'back.out(2)' }, 3.66);
       tl.fromTo('#card .series', { autoAlpha: 0, x: 40 }, { autoAlpha: 1, x: 0, duration: 0.2, ease: 'power3.out' }, 3.76);
       tl.fromTo('#card .ep', { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.22, ease: 'back.out(2)' }, 3.86);
-      tl.fromTo('#card .sub', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.18, ease: 'power3.out' }, 4.0);
-      [ // collage, many pieces half outside the frame
-        { k: 'burst', at: 3.64, x: -160, y: 560, s: 380, bare: true, spin: true },
-        { k: 'clapper', at: 3.68, x: -70, y: 40, s: 250, rot: -12 },
-        { img: 'img/mim.jpg', at: 3.72, x: 800, y: -90, s: 330, h: 412, rot: 9, bw: true },
-        { k: 'plane', at: 3.78, x: 900, y: 640, s: 230, bare: true, rot: -14 },
-        { img: 'img/books.jpg', at: 3.84, x: -140, y: 1320, s: 460, h: 460, rot: -8, bw: true },
-        { img: 'img/stage.jpg', at: 3.9, x: 700, y: 1400, s: 520, h: 403, rot: 7, bw: true },
-        { k: 'trophy', at: 3.96, x: 860, y: 1180, s: 200, rot: 12 },
-        { k: 'calendar', at: 4.02, x: 30, y: 1170, s: 170, rot: -10 },
-        { k: 'gradcap', at: 4.08, x: 420, y: 1560, s: 210, rot: 6 },
-        { k: 'sparkle', at: 4.3, x: 150, y: 960, s: 90 },
-        { k: 'sparkle', at: 4.4, x: 940, y: 1000, s: 70, c: CR },
+      tl.fromTo('#card .sub span', { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.18, stagger: 0.1, ease: 'power3.out' }, 3.98);
+      [ // moving elements only, no photos
+        { k: 'burst', at: 3.64, x: -190, y: 1290, s: 420, bare: true, spin: true },
+        { k: 'burst', at: 3.7, x: 860, y: -150, s: 360, bare: true, spin: true, c: CR },
+        { k: 'clapper', at: 3.68, x: -50, y: 30, s: 220, rot: -12, clap: true },
+        { k: 'plane', at: 3.8, x: 380, y: 590, s: 200, bare: true, fly: true },
+        { k: 'calendar', at: 3.95, x: 60, y: 1560, s: 180, rot: -10, flip: [4.2, 3] },
+        { k: 'trophy', at: 4.05, x: 820, y: 1500, s: 200, rot: 10, bounce: true },
+        { k: 'gradcap', at: 4.15, x: 440, y: 1560, s: 200, tilt: true },
+        { k: 'sparkle', at: 4.2, x: 120, y: 660, s: 90, bounce: true },
+        { k: 'sparkle', at: 4.3, x: 930, y: 880, s: 70, c: CR, bounce: true },
+        { k: 'sparkle', at: 4.4, x: 900, y: 1330, s: 60, bounce: true },
       ]
         .forEach(s => { s.end = 5.07; addSticker(s, 5.07); });
 
