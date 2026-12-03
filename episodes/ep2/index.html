@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Inter Tight"; font-weight: 500; src: url(fonts/inter-tight-latin-500-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter Tight"; font-weight: 700; src: url(fonts/inter-tight-latin-700-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter Tight"; font-weight: 800; src: url(fonts/inter-tight-latin-800-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Noto Color Emoji"; src: url(fonts/NotoColorEmoji.ttf) format("truetype"); }
+      @font-face { font-family: "Great Vibes"; font-weight: 400; src: url(fonts/great-vibes-latin-400-normal.woff2) format("woff2"); }
+      :root {
+        --yellow: #F9F900; --white: #FFFAFB; --cream: #FBF9C2; --lavender: #D39CEA;
+        --sans: "Inter Tight", "Noto Color Emoji", sans-serif;
+        --script: "Great Vibes", "Noto Color Emoji", cursive;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #frame { position: absolute; inset: 0; overflow: hidden; }
+      #a-roll, #last { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 36%; }
+      #overlay { position: absolute; inset: 0; pointer-events: none; }
+      .cap { position: absolute; left: 110px; right: 110px; text-align: center; visibility: hidden;
+             text-shadow: 0 4px 22px rgba(0,0,0,.45), 0 1px 3px rgba(0,0,0,.35); }
+      .cap .p { display: block; }
+      .lead { font: 700 54px/1.02 var(--sans); letter-spacing: -0.045em; color: var(--white); }
+      .key  { font: 800 128px/0.92 var(--sans); letter-spacing: -0.055em; color: var(--yellow); }
+      .caps { font: 800 92px/0.95 var(--sans); letter-spacing: -0.045em; color: var(--yellow); text-transform: uppercase; }
+      .script { font: 400 104px/1.05 var(--script); color: var(--cream); }
+      .aside { font: 500 40px/1.1 var(--sans); letter-spacing: -0.02em; color: var(--white); margin-top: 18px; }
+      .emoji { font-family: "Noto Color Emoji"; }
+      .row { font: 700 56px/1.12 var(--sans); letter-spacing: -0.045em; color: var(--white); text-align: left; }
+      .row b { color: var(--yellow); font-weight: 800; }
+      .left { text-align: left; left: 130px; right: 90px; }
+      .stack .p { line-height: 0.98; }
+      #card { position: absolute; inset: 0; visibility: hidden; }
+      #card .dim { position: absolute; inset: 0; background: rgba(10,8,6,.55); backdrop-filter: blur(6px); }
+      #card .eight { position: absolute; left: 120px; top: 360px; font: 800 380px/0.8 var(--sans); color: var(--yellow); letter-spacing: -0.06em; }
+      #card .series { position: absolute; left: 430px; top: 378px; font: 800 104px/0.98 var(--sans); color: var(--cream); letter-spacing: -0.05em; }
+      #card .ep { position: absolute; left: 0; right: 0; top: 1120px; text-align: center; font: 800 150px/0.9 var(--sans); color: var(--yellow); letter-spacing: -0.055em; }
+      #card .sub { position: absolute; left: 80px; right: 80px; top: 1290px; text-align: center; font: 700 72px/1.02 var(--sans); color: var(--white); letter-spacing: -0.045em; }
+      #card .st { position: absolute; font-family: "Noto Color Emoji"; font-size: 150px; }
+      .glow { font: 800 120px/0.95 var(--sans); letter-spacing: -0.05em; color: #F0EDEF;
+              text-shadow: 0 0 34px var(--lavender), 0 0 10px var(--lavender), 0 0 2px var(--lavender); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="48.6" data-width="1080" data-height="1920">
+      <div id="frame">
+        <video id="a-roll" class="clip" src="raw.mp4" playsinline data-start="0" data-duration="47" data-track-index="0" data-has-audio="true"></video>
+        <img id="last" class="clip" src="lastframe.jpg" alt="" data-start="47" data-duration="1.6" data-track-index="1" />
+      </div>
+      <div id="overlay">
+        <div id="card">
+          <div class="dim"></div>
+          <div class="eight">8</div>
+          <div class="series">Careers<br>Episodes</div>
+          <div class="st" style="left:70px;top:120px">🎭</div>
+          <div class="st" style="left:820px;top:170px">🎬</div>
+          <div class="st" style="left:110px;top:1540px">✈️</div>
+          <div class="st" style="left:800px;top:1560px">📚</div>
+          <div class="ep">Episode 2</div>
+          <div class="sub">Bombay, Fear &amp;<br>a 5-Year Plan</div>
+        </div>
+      </div>
+    </div>
+    <script>
+      // Caption plan. Times are seconds in the raw clip, from whisper word timings.
+      // part: [revealAt, className, html]
+      const CAPS = [
+        { t: [0.00, 1.42], top: 300, zoom: 1.0, parts: [[0.00,'lead','So, I finished CA'],[0.84,'key','with a rank']] },
+        { t: [1.42, 3.00], top: 300, zoom: 1.18, parts: [[1.42,'lead','and took the next'],[2.03,'key','logical'],[2.42,'lead','career move.']] },
+        { t: [3.00, 3.63], top: 330, zoom: 1.35, parts: [[3.00,'script big','Bollywood <span class="emoji">🎬</span>']] },
+        { t: [5.07, 6.60], top: 300, zoom: 1.0, parts: [[5.07,"lead","I'd always been"],[5.53,'key','a nautanki']] },
+        { t: [6.60, 8.20], top: 300, zoom: 1.2, parts: [[6.60,'lead','School concerts,'],[7.80,'key','sangeets <span class="emoji">🎤</span>']] },
+        { t: [8.20, 10.00], top: 300, zoom: 1.0, parts: [[8.20,'lead','But after'],[8.69,'key','3 months'],[9.37,'lead','in Bombay']] },
+        { t: [10.00, 14.40], top: 330, zoom: 1.0, cls: 'left', parts: [[10.00,'script','Bombay scorecard'],[10.40,'row','<b>+2</b> acting courses'],[12.11,'row','<b>−1</b> theatre group, turned down'],[13.48,'row','<b>0</b> auditions <span class="emoji">🫠</span>']] },
+        { t: [14.40, 15.82], top: 300, zoom: 1.2, parts: [[14.40,'lead','I had many'],[14.85,'key','logical reasons']] },
+        { t: [15.82, 17.50], top: 330, zoom: 1.0, parts: [[15.82,'lead','but honestly,'],[16.42,'caps','meri phat gayi <span class="emoji">😰</span>']] },
+        { t: [17.50, 18.40], top: 300, zoom: 1.0, parts: [[17.50,'lead','Everyone else looked'],[17.99,'key','fitter']] },
+        { t: [18.40, 19.30], top: 300, zoom: 1.25, parts: [[18.40,'lead','had more'],[18.77,'key','confidence']] },
+        { t: [19.30, 21.95], top: 280, zoom: 1.0, parts: [[19.30,'lead','after'],[19.81,'key','3 years'],[20.58,'script','of romancing CA books <span class="emoji">📚💘</span>']] },
+        { t: [21.95, 23.60], top: 300, zoom: 1.35, parts: [[21.95,'lead','I had'],[22.10,'caps big','zero'],[22.41,'lead','social skills']] },
+        { t: [23.60, 25.00], top: 330, zoom: 1.0, parts: [[23.60,'lead','I also blamed'],[24.16,'key mid','the patriarchy']] },
+        { t: [25.00, 28.00], top: 300, zoom: 1.0, parts: [[25.00,'lead','I had to be the'],[25.59,'key mid','breadwinner'],[26.19,'lead','someday'],[26.60,'aside','[you see, privilege]']] },
+        { t: [28.00, 31.90], top: 340, zoom: 1.0, cls: 'stack', parts: [[28.00,'lead','So'],[28.39,'lead','I did what'],[29.19,'lead','any'],[29.49,'key mid','confused'],[30.32,'key mid','topper'],[30.87,'lead','would do']] },
+        { t: [31.90, 38.00], top: 320, zoom: 1.0, cls: 'left', parts: [[31.90,'lead','I made a'],[32.21,'script','The 5-Year Plan'],[33.10,'row','<b>1</b>  Study abroad'],[33.81,'row','<b>2</b>  Travel'],[34.25,'row','<b>3</b>  Work for 2 years'],[35.20,'row','<b>4</b>  Recover the investment']] },
+        { t: [38.00, 39.40], top: 280, zoom: 1.35, parts: [[38.00,'lead','GMAT'],[38.00,'key huge count','760']] },
+        { t: [39.40, 41.40], top: 280, zoom: 1.0, parts: [[39.40,"lead","World's"],[39.78,'key huge','#1'],[40.27,'lead',"master's in management"]] },
+        { t: [41.40, 42.90], top: 300, zoom: 1.2, parts: [[41.40,'lead','Switzerland <span class="emoji">🇨🇭</span>'],[42.05,'key mid','full scholarship']] },
+        { t: [42.90, 44.50], top: 300, zoom: 1.0, parts: [[42.90,'lead','And of course, I almost'],[43.97,'caps','dropped out']] },
+        { t: [44.50, 46.20], top: 300, zoom: 1.25, parts: [[44.50,'lead','halfway to build a'],[45.31,'key mid','cricket startup <span class="emoji">🏏</span>']] },
+        { t: [46.20, 48.60], top: 330, zoom: 1.0, parts: [[46.20,'glow','Follow for'],[46.40,'glow','Episode 3']] },
+      ];
+      const SIZES = { big: 'font-size:150px', huge: 'font-size:230px;line-height:.85', mid: 'font-size:96px' };
+
+      const overlay = document.getElementById('overlay');
+      const tl = gsap.timeline({ paused: true });
+      const vid = ['#a-roll', '#last'];
+
+      CAPS.forEach((c, i) => {
+        const el = document.createElement('div');
+        el.className = 'cap ' + (c.cls || '');
+        el.id = 'cap' + i;
+        el.style.top = c.top + 'px';
+        overlay.appendChild(el);
+        tl.set(el, { autoAlpha: 1 }, c.t[0]);
+        tl.set(el, { autoAlpha: 0 }, c.t[1]);
+        tl.set(vid, { scale: c.zoom }, c.t[0]);
+        c.parts.forEach(([at, cls, html]) => {
+          const p = document.createElement('span');
+          const names = cls.split(' ');
+          p.className = 'p ' + names.filter(n => !SIZES[n] && n !== 'count').join(' ');
+          const extra = names.map(n => SIZES[n]).filter(Boolean).join(';');
+          if (extra) p.style.cssText = extra;
+          p.innerHTML = html;
+          el.appendChild(p);
+          const kind = names[0];
+          if (kind === 'key' || kind === 'caps' || kind === 'glow') {
+            tl.fromTo(p, { autoAlpha: 0, scale: 0.55 }, { autoAlpha: 1, scale: 1, duration: 0.22, ease: 'back.out(2.2)' }, at);
+          } else if (kind === 'script') {
+            tl.fromTo(p, { autoAlpha: 0, x: -24 }, { autoAlpha: 1, x: 0, duration: 0.32, ease: 'power2.out' }, at);
+          } else if (kind === 'row') {
+            tl.fromTo(p, { autoAlpha: 0, x: -40 }, { autoAlpha: 1, x: 0, duration: 0.2, ease: 'power3.out' }, at);
+          } else {
+            tl.fromTo(p, { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.16, ease: 'power3.out' }, at);
+          }
+          if (names.includes('count')) {
+            const o = { v: 600 };
+            tl.fromTo(o, { v: 600 }, { v: 760, duration: 0.55, ease: 'power2.out', onUpdate: () => { p.textContent = Math.round(o.v); } }, at);
+          }
+        });
+      });
+      // side-angle cutaways and the montage stay at full frame
+      [3.63, 15.73, 23.6, 36.2, 47].forEach(a => tl.set(vid, { scale: 1 }, a));
+
+      // series card over the outfit montage
+      const card = document.getElementById('card');
+      tl.set(card, { autoAlpha: 1 }, 3.63);
+      tl.set(card, { autoAlpha: 0 }, 5.07);
+      tl.fromTo('#card .dim', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.15 }, 3.63);
+      tl.fromTo('#card .eight', { autoAlpha: 0, scale: 0.5 }, { autoAlpha: 1, scale: 1, duration: 0.25, ease: 'back.out(2)' }, 3.66);
+      tl.fromTo('#card .series', { autoAlpha: 0, x: 40 }, { autoAlpha: 1, x: 0, duration: 0.2, ease: 'power3.out' }, 3.76);
+      tl.fromTo('#card .ep', { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.22, ease: 'back.out(2)' }, 4.0);
+      tl.fromTo('#card .sub', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.18, ease: 'power3.out' }, 4.15);
+      gsap.utils.toArray('#card .st').forEach((s, k) => {
+        tl.fromTo(s, { autoAlpha: 0, scale: 0.3, rotation: -20 }, { autoAlpha: 1, scale: 1, rotation: k % 2 ? 10 : -8, duration: 0.18, ease: 'back.out(3)' }, 3.7 + k * 0.3);
+      });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
